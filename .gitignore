@@ -1,0 +1,3 @@
+# Local editor and preview settings, not part of the site
+.claude/
+.DS_Store

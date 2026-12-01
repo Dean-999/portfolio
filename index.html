@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dean Shen</title>
+<meta name="description" content="Dean Shen: research and projects in AI, machine learning and computational ecology. A portrait built from 66,000 dots. Move the light.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Hero only. Shared styles are in site.css. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.hero[data-phase="ready"] { cursor: none; }
+.stage { position: absolute; inset: 0; }
+.stage canvas { width: 100%; height: 100%; display: block; }
+
+/* Loader */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s 0.15s;
+}
+.hero[data-phase="ready"] .loader { opacity: 0; }
+.loader svg {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.loader circle {
+  fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+  r: 1.6px;
+  transition: fill 0.25s, r 0.25s;
+}
+.loader circle[data-on] {
+  fill: var(--color-paper);
+  r: 2.2px;
+}
+.loader-count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -60%;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.loader-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% 26px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+/* Text */
+.logo, .name, .tagline, .hint {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.name, .tagline {
+  font-weight: 400;
+  font-size: clamp(17px, 1.6vw, 24px);
+  letter-spacing: -0.01em;
+  top: 50%;
+  translate: 0 calc(10px - 50%);
+}
+.name { left: clamp(20px, 4vw, 64px); }
+.tagline {
+  right: clamp(20px, 4vw, 64px);
+  color: var(--color-muted);
+  transition-delay: 0.12s;
+}
+.hero[data-phase="ready"] .name,
+.hero[data-phase="ready"] .tagline {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: inherit;
+  text-decoration: none;
+  top: 20px;
+  left: clamp(20px, 4vw, 64px);
+}
+.hero[data-phase="ready"] .logo { opacity: 0.9; }
+.hero[data-phase="ready"] .logo:hover,
+.hero[data-phase="ready"] .logo:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 10px;
+  transition-delay: 0.5s;
+}
+.hero[data-phase="ready"] .hint {
+  opacity: 0.45;
+  translate: -50% 0;
+}
+
+@media (max-width: 700px) {
+  .name, .tagline {
+    font-size: 16px;
+    top: 72px;
+    translate: 0 10px;
+  }
+  .hero[data-phase="ready"] .name,
+  .hero[data-phase="ready"] .tagline { translate: 0 0; }
+  .hint { bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader, .logo, .name, .tagline, .hint { transition: none; }
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<nav class="topnav" aria-label="Main">
+  <a class="topnav-logo" href="./">Dean.</a>
+  <ul>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="activities.html">Activities</a></li>
+    <li><a href="honors.html">Honors</a></li>
+    <li><a href="timeline.html">Timeline</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<main>
+<section class="hero" data-phase="loading">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg viewBox="-110 -110 220 220"></svg>
+    <span class="loader-count">000</span>
+    <span class="loader-label">66,000 dots</span>
+  </div>
+  <a class="logo" href="./">Dean.</a>
+  <h1 class="name">Dean Shen</h1>
+  <p class="tagline">Explores the wild with AI</p>
+  <p class="hint">Move the light</p>
+</section>
+
+<div class="content">
+  <section class="section" id="about" aria-labelledby="about-title">
+    <p class="eyebrow" data-reveal>About me</p>
+    <h2 class="section-title" id="about-title" data-reveal>About me</h2>
+    <div class="about-grid">
+      <p class="about-lead" data-reveal>Driven by curiosity, I seek to understand the principles behind technology and the natural world, question existing assumptions, and explore possibilities beyond what is already known.</p>
+      <div class="about-body" data-reveal>
+        <p>I'm a high school student interested in artificial intelligence, computational ecology, and engineering. My curiosity about the natural world has drawn me to research in wildlife identification and bioacoustics, while my interest in technology has led me to explore scientific instrumentation and software development.</p>
+        <p>I enjoy looking beyond what technology can do to understand how it works, where its limitations lie, and what new possibilities it offers. My current interests center on developing reliable computational methods, exploring scientific questions, and building tools that connect research with real-world applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interests" aria-labelledby="interests-title">
+    <p class="eyebrow" data-reveal>Research interests</p>
+    <h2 class="section-title" id="interests-title" data-reveal>What I work on</h2>
+    <ol class="interests" data-reveal>
+      <li>Artificial Intelligence</li>
+      <li>Machine Learning</li>
+      <li>Computational Ecology</li>
+      <li>Computational Bioacoustics</li>
+      <li>Engineering</li>
+    </ol>
+  </section>
+
+  <section class="section" id="selected-research" aria-labelledby="selected-research-title">
+    <p class="eyebrow" data-reveal>Selected research</p>
+    <h2 class="section-title" id="selected-research-title" data-reveal>Selected research</h2>
+    <ul class="cards" data-reveal>
+      <li>
+        <a class="card" href="research.html#pf-eri">
+          <span class="card-top"><span class="eyebrow">Independent Research</span><span class="status is-live">Ongoing</span></span>
+          <h3 class="card-title">PF-ERI</h3>
+          <p class="card-sub">Pairwise Evidence Reliability for Individual Wildlife Re-Identification</p>
+          <p class="card-meta">Jun 2026 – Present <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="research.html#bowhead-whales">
+          <span class="card-top"><span class="eyebrow">Collaborative Research</span><span class="status is-live">Ongoing</span></span>
+          <h3 class="card-title">Bowhead Whale Vocalizations</h3>
+          <p class="card-sub">Computational Analysis of Bowhead Whale Vocalizations · Cornell Lab of Ornithology</p>
+          <p class="card-meta">Oct 2026 – Present <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="research.html#intellirock">
+          <span class="card-top"><span class="eyebrow">Independent Research</span><span class="status">Completed</span></span>
+          <h3 class="card-title">IntelliRock</h3>
+          <p class="card-sub">A Dual-Threshold Multi-Sensor System for Robust and Responsible Rock Sampling · GENIUS Olympiad Science Finalist</p>
+          <p class="card-meta">Sep 1, 2025 – Feb 1, 2026 <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+    </ul>
+    <a class="more-link" href="research.html">All research →</a>
+  </section>
+
+  <section class="section" id="featured-projects" aria-labelledby="featured-projects-title">
+    <p class="eyebrow" data-reveal>Featured projects</p>
+    <h2 class="section-title" id="featured-projects-title" data-reveal>Featured projects</h2>
+    <ul class="cards" data-reveal>
+      <li>
+        <a class="card" href="projects.html#dar-app">
+          <span class="card-top"><span class="eyebrow">Software Development</span><span class="status is-live">In Development</span></span>
+          <h3 class="card-title">Dar App</h3>
+          <p class="card-sub">Campus Information &amp; Student Engagement Platform · Swift, SwiftUI, NestJS, PostgreSQL</p>
+          <p class="card-meta">Apr 2026 – Present <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="projects.html#repo-curator">
+          <span class="card-top"><span class="eyebrow">Open Source</span><span class="status">Published</span></span>
+          <h3 class="card-title">Repo-Curator</h3>
+          <p class="card-sub">Evidence-Based Repository Curation for AI Agents</p>
+          <p class="card-meta">Jul – Aug 2026 <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="projects.html#ftc-darbots">
+          <span class="card-top"><span class="eyebrow">Engineering</span><span class="status">Completed</span></span>
+          <h3 class="card-title">FTC Team 5100 DarBots</h3>
+          <p class="card-sub">INTO THE DEEP season · Team Captain &amp; Mechanical Designer</p>
+          <p class="card-meta">2024–2025 <span class="card-arrow" aria-hidden="true">→</span></p>
+        </a>
+      </li>
+    </ul>
+    <a class="more-link" href="projects.html">All projects →</a>
+  </section>
+
+  <section class="section" id="updates" aria-labelledby="updates-title">
+    <p class="eyebrow" data-reveal>Recent updates</p>
+    <h2 class="section-title" id="updates-title" data-reveal>Recent updates</h2>
+    <ul class="rows" data-reveal>
+      <li class="row">
+        <span class="row-date">Nov 19, 2026</span>
+        <div><p class="row-title">Boys' 200-Yard Freestyle Relay qualified for the State Championship</p></div>
+        <span class="row-aside">Athletics</span>
+      </li>
+      <li class="row">
+        <span class="row-date">Nov 2026</span>
+        <div><p class="row-title"><a href="research.html#bird-feeding">Began research on Automated Detection of Bird Feeding Events</a></p><p class="row-detail">Mountain Bird Lab, Georgia Institute of Technology</p></div>
+        <span class="row-aside">Research</span>
+      </li>
+      <li class="row">
+        <span class="row-date">Nov 2026</span>
+        <div><p class="row-title"><a href="projects.html#himcm-2026">Submitted HiMCM 2026, Problem B</a></p><p class="row-detail">High School Mathematical Contest in Modeling · COMAP</p></div>
+        <span class="row-aside">Modeling</span>
+      </li>
+      <li class="row">
+        <span class="row-date">Oct 24, 2026</span>
+        <div><p class="row-title">Competed in the University of Georgia High School Math Tournament</p></div>
+        <span class="row-aside">Mathematics</span>
+      </li>
+      <li class="row">
+        <span class="row-date">Oct 2026</span>
+        <div><p class="row-title"><a href="research.html#bowhead-whales">Began research on Computational Analysis of Bowhead Whale Vocalizations</a></p><p class="row-detail">K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology</p></div>
+        <span class="row-aside">Research</span>
+      </li>
+    </ul>
+    <a class="more-link" href="timeline.html">Full timeline →</a>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <p class="eyebrow">CV · GitHub · Contact</p>
+    <a class="contact-mail" href="mailto:dshen@darlingtonschool.org">dshen@darlingtonschool.org</a>
+    <ul class="links">
+      <li><a href="#">[Curriculum Vitae (CV)]</a></li>
+      <li><a href="https://github.com/Dean-999">GitHub</a></li>
+      <li><a href="mailto:dshen@darlingtonschool.org">Email</a></li>
+    </ul>
+    <div class="footer-bar">
+      <span>© 2026 Dean Shen</span>
+      <a href="#">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+</main>
+
+<script src="site.js"></script>
+
+<script type="module">
+import * as THREE from "three";
+
+// The portrait: a head-and-shoulders crop of avatar.PNG, turned into dots in the browser.
+const IMAGE_URL = "avatar.PNG";
+const CROP = { x0: 300, y0: 375, x1: 760, y1: 815 };    // image pixels; the bottom stops above the hills
+const EMBLEM = { x0: 540, y0: 700, x1: 580, y1: 780 };  // leaf emblem on the T-shirt; its dots carry the glint
+const FIGURE_CX = 545;                                  // image x placed at world x = 0
+const FIGURE_TOP = 1.95;                                // world y of the crop's top edge
+const FIGURE_BOTTOM = -2.6;                             // world y of the crop's bottom edge (just off screen)
+const NECK_Y_IMG = 600;                                 // image y of the neck; the head turns above it
+const RELIEF_DEPTH = 0.42;                              // world units the figure bulges toward the camera
+const RELIEF_EDGE_PX = 34;                              // how far in from the outline the bulge reaches full depth
+const TOTAL = 66000;
+const RING_DOTS = 96;
+const RING_R = 92;
+const TAN15 = Math.tan(THREE.MathUtils.degToRad(15));
+const TARGET = new THREE.Vector3(0, -0.15, 0);
+const SCALE = (FIGURE_TOP - FIGURE_BOTTOM) / (CROP.y1 - CROP.y0);  // world units per image pixel
+const NECK_Y = FIGURE_TOP - (NECK_Y_IMG - CROP.y0) * SCALE;
+const FIGURE_HALF_WIDTH = 2.45;                         // world half-width that must fit on narrow screens
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const page = document.querySelector(".hero");
+const stage = document.querySelector(".stage");
+const loader = document.querySelector(".loader");
+const ring = loader.querySelector("svg");
+const countEl = loader.querySelector(".loader-count");
+const labelEl = loader.querySelector(".loader-label");
+
+// ---------- Loader ring ----------
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ringCircles = [];
+for (let i = 0; i < RING_DOTS; i++) {
+  const a = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
+  const c = document.createElementNS(SVG_NS, "circle");
+  c.setAttribute("cx", (RING_R * Math.cos(a)).toFixed(2));
+  c.setAttribute("cy", (RING_R * Math.sin(a)).toFixed(2));
+  c.setAttribute("r", "1.6");
+  ring.appendChild(c);
+  ringCircles.push(c);
+}
+function setProgress(p) {
+  const pct = Math.round(p * 100);
+  countEl.textContent = String(pct).padStart(3, "0");
+  loader.setAttribute("aria-valuenow", String(pct));
+  for (let i = 0; i < RING_DOTS; i++) ringCircles[i].toggleAttribute("data-on", i / RING_DOTS < p);
+}
+
+// ---------- Download with real progress ----------
+async function downloadImage() {
+  const res = await fetch(IMAGE_URL);
+  if (!res.ok) throw new Error(`Image request failed: ${res.status}`);
+  const total = Number(res.headers.get("Content-Length")) || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    setProgress(total ? Math.min(1, received / total) : Math.min(0.95, received / 3e6));
+  }
+  return new Blob(chunks);
+}
+
+// ---------- Build the 66,000 dots from the picture ----------
+function buildDots(bitmap) {
+  const W = CROP.x1 - CROP.x0, H = CROP.y1 - CROP.y0, N = W * H;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(bitmap, CROP.x0, CROP.y0, W, H, 0, 0, W, H);
+  const px = ctx.getImageData(0, 0, W, H).data;
+
+  // 1. Figure mask: every pixel that is not sky, then only the largest connected shape
+  const notSky = new Uint8Array(N);
+  const lum = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+    notSky[i] = b > 150 && b - r > 25 && b >= g ? 0 : 1;
+    lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  }
+  const label = new Int32Array(N);
+  const queue = new Int32Array(N);
+  let bestLabel = 0, bestSize = 0, next = 0;
+  for (let s = 0; s < N; s++) {
+    if (!notSky[s] || label[s]) continue;
+    next++;
+    let head = 0, tail = 0;
+    queue[tail++] = s;
+    label[s] = next;
+    while (head < tail) {
+      const i = queue[head++], x = i % W;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) {
+        if (j < 0 || j >= N || !notSky[j] || label[j]) continue;
+        label[j] = next;
+        queue[tail++] = j;
+      }
+    }
+    if (tail > bestSize) { bestSize = tail; bestLabel = next; }
+  }
+  const inside = (i) => label[i] === bestLabel;
+
+  // 2. Distance from each figure pixel to the outline (two-pass chamfer, in pixels)
+  const dist = new Float32Array(N);
+  for (let i = 0; i < N; i++) dist[i] = inside(i) ? 1e9 : 0;
+  const D2 = Math.SQRT2;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (!dist[i]) continue;
+    let d = dist[i];
+    d = Math.min(d, x > 0 ? dist[i - 1] + 1 : 1, y > 0 ? dist[i - W] + 1 : 1);
+    if (y > 0) d = Math.min(d, x > 0 ? dist[i - W - 1] + D2 : D2, x < W - 1 ? dist[i - W + 1] + D2 : D2);
+    dist[i] = d;
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+    const i = y * W + x;
+    if (!dist[i]) continue;
+    let d = dist[i];
+    // The crop's bottom edge is a cut, not an outline, so it does not round off
+    d = Math.min(d, x < W - 1 ? dist[i + 1] + 1 : 1, y < H - 1 ? dist[i + W] + 1 : d);
+    if (y < H - 1) d = Math.min(d, x < W - 1 ? dist[i + W + 1] + D2 : D2, x > 0 ? dist[i + W - 1] + D2 : D2);
+    dist[i] = d;
+  }
+
+  // 3. Relief: the figure bulges toward the camera, rounding off at its outline
+  const depth = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const u = Math.min(dist[i], RELIEF_EDGE_PX) / RELIEF_EDGE_PX;
+    depth[i] = RELIEF_DEPTH * (1 - (1 - u) * (1 - u));
+  }
+
+  // 4. Tone: luminance stretched between the figure's 5th and 95th percentiles
+  const figure = [];
+  for (let i = 0; i < N; i++) if (inside(i)) figure.push(i);
+  const sortedLum = Float32Array.from(figure, (i) => lum[i]).sort();
+  const lo = sortedLum[Math.floor(0.05 * (sortedLum.length - 1))];
+  const hi = sortedLum[Math.floor(0.95 * (sortedLum.length - 1))];
+  const tone = (i) => THREE.MathUtils.clamp((lum[i] - lo) / (hi - lo), 0, 1);
+
+  // 5. Sample dots: brighter pixels get more dots, so the face and features read like a halftone
+  const cdf = new Float64Array(figure.length);
+  let acc = 0;
+  for (let k = 0; k < figure.length; k++) { acc += 0.12 + tone(figure[k]) ** 1.6; cdf[k] = acc; }
+  const pick = () => {
+    const r = Math.random() * acc;
+    let a = 0, b = cdf.length - 1;
+    while (a < b) { const m = (a + b) >> 1; if (cdf[m] < r) a = m + 1; else b = m; }
+    return figure[a];
+  };
+
+  const pos = new Float32Array(TOTAL * 3);
+  const nrm = new Float32Array(TOTAL * 3);
+  const part = new Float32Array(TOTAL);
+  const shade = new Float32Array(TOTAL * 2);
+  const rand = new Float32Array(TOTAL);
+  const depthAt = (x, y) => depth[THREE.MathUtils.clamp(y, 0, H - 1) * W + THREE.MathUtils.clamp(x, 0, W - 1)];
+  let gMin = Infinity, gMax = -Infinity;
+  for (let d = 0; d < TOTAL; d++) {
+    const i = pick(), x = i % W, y = (i / W) | 0;
+    const ix = x + CROP.x0, iy = y + CROP.y0;
+    const wx = (ix + Math.random() - FIGURE_CX) * SCALE;
+    const wy = FIGURE_TOP - (y + Math.random()) * SCALE;
+    pos[d * 3] = wx;
+    pos[d * 3 + 1] = wy;
+    pos[d * 3 + 2] = depth[i] + (Math.random() - 0.5) * 0.02;
+    // Normal from the relief's slope (image y points down, world y points up)
+    const dzdx = (depthAt(x + 1, y) - depthAt(x - 1, y)) / (2 * SCALE);
+    const dzdy = -(depthAt(x, y + 1) - depthAt(x, y - 1)) / (2 * SCALE);
+    const l = Math.hypot(dzdx, dzdy, 1);
+    nrm[d * 3] = -dzdx / l;
+    nrm[d * 3 + 1] = -dzdy / l;
+    nrm[d * 3 + 2] = 1 / l;
+    // ridge slot: tone from -1 (dark: hair, shirt, outlines) to +1 (light: face, highlights)
+    shade[d * 2] = tone(i) * 2 - 1;
+    // thin slot: a soft glow along the outline, so spiky hair tips catch light
+    shade[d * 2 + 1] = Math.max(0, 1 - dist[i] / 5);
+    const r = px[i * 4], b = px[i * 4 + 2];
+    const isEmblem = ix >= EMBLEM.x0 && ix < EMBLEM.x1 && iy >= EMBLEM.y0 && iy < EMBLEM.y1 && r > 120 && r - b > 50;
+    part[d] = isEmblem ? 2 : 1;
+    if (isEmblem) { gMin = Math.min(gMin, wx); gMax = Math.max(gMax, wx); }
+    rand[d] = Math.random();
+  }
+
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(nrm, 3));
+  g.setAttribute("aRand", new THREE.BufferAttribute(rand, 1));
+  g.setAttribute("aPart", new THREE.BufferAttribute(part, 1));
+  g.setAttribute("aShade", new THREE.BufferAttribute(shade, 2));
+  return { geometry: g, glintMin: gMin, glintMax: gMax };
+}
+
+// ---------- Shaders ----------
+const hexVec = (hex) => {
+  const c = parseInt(hex.slice(1), 16);
+  return new THREE.Vector3(((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
+};
+
+const bustVert = /* glsl */`
+uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius, uNeck, uBottom;
+uniform vec2 uHead;
+uniform vec3 uLight, uRingCenter;
+attribute float aRand, aPart;
+attribute vec2 aShade;
+varying float vB, vA, vShine, vGlint;
+
+mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
+mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
+
+void main() {
+  // 1. Head turn about the neck pivot
+  float head = smoothstep(uNeck - 0.4, uNeck + 0.15, position.y);
+  mat3 R = rotY(uHead.x * (0.25 + 0.75 * head)) * rotX(uHead.y * head);
+  vec3 pivot = vec3(0., uNeck - 0.3, 0.);
+  vec3 home = R * (position - pivot) + pivot;
+  vec3 n = normalize(R * normal);
+
+  // 2. Breathing
+  vec3 homeB = home + n * sin(uTime * 1.4 + aRand * 60.) * 0.006;
+
+  // 3. Entrance from the ring
+  float r2 = fract(sin(aRand * 91.7) * 43758.5453);
+  float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0., 1.);
+  float e = t < 0.5 ? 4. * t * t * t : 1. - pow(-2. * t + 2., 3.) / 2.;
+  float ang = aRand * 6.28318531;
+  float rr = uRingRadius * (1. + (r2 - 0.5) * 0.06);
+  vec3 start = uRingCenter + vec3(sin(ang) * rr, cos(ang) * rr, 0.);
+  vec3 p = mix(start, homeB, e)
+         + vec3(sin(aRand * 40. + uTime * 0.3), cos(aRand * 31.), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
+
+  // 4. Light terms
+  vec3 toL = uLight - p;
+  float lit = max(dot(n, normalize(toL)), 0.) / (1. + dot(toL, toL) * 0.32);
+  float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.);
+  float facing = normalize(normalMatrix * n).z;
+  float rim = pow(1. - abs(facing), 3.);
+
+  // 5. Brightness
+  float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
+  b *= mix(0.55, 1., smoothstep(-0.3, 0.25, facing));
+
+  // 6. Tone from the picture (ridge slot) and a glow along the outline (thin slot)
+  float ridge = aShade.x;
+  b *= ridge > 0. ? 1. + ridge * 0.7 : 1. + ridge * 0.5;
+  b += aShade.y * (0.26 + key * 0.3);
+
+  // 7. Parts
+  float isEmblem = step(1.5, aPart);
+  b *= 0.7 + r2 * 0.5;
+
+  // 8. Glint (the leaf emblem only, on home x)
+  float glint = isEmblem * (1. - smoothstep(0., 0.09, abs(position.x - uGlint)));
+  b += glint * 1.2;
+
+  // 9. Shine
+  float band = home.y - home.x * 0.5 - uShine;
+  float shine = exp(-band * band * 4.);
+  b += shine * 1.3;
+
+  // 10. Fade toward the crop's straight bottom edge (visible on tall screens)
+  b *= smoothstep(uBottom, uBottom + 0.9, position.y);
+
+  vB = b;
+  vA = mix(0.75, 1., e);
+  vShine = shine;
+  vGlint = glint;
+
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1. + shine * 0.6) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+const bustFrag = /* glsl */`
+uniform vec3 uInk, uBlue, uCream;
+varying float vB, vA, vShine, vGlint;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float r = length(c);
+  if (r > 0.5) discard;
+  float a = exp(-16. * r * r) * vA;
+  vec3 ink = mix(uInk, uCream, vShine * 0.6);
+  ink = mix(ink, uBlue, vGlint * 0.7);
+  gl_FragColor = vec4(ink * vB * a, 1.);
+}
+`;
+
+const lightVert = /* glsl */`
+uniform vec3 uLight;
+uniform float uOn, uDpr;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(uLight, 1.);
+  gl_PointSize = 240. * uDpr * uOn / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}
+`;
+const lightFrag = /* glsl */`
+void main() {
+  float r = length(gl_PointCoord - 0.5) * 2.;
+  float core = 1. - smoothstep(0.08, 0.14, r);
+  float glow = exp(-4. * r) * 0.45 + exp(-12. * r) * 0.7;
+  gl_FragColor = vec4(vec3(core + glow), 1.);
+}
+`;
+
+const dustVert = /* glsl */`
+uniform float uTime, uOn, uDpr;
+attribute float aRand;
+varying float vB;
+void main() {
+  vec3 p = position;
+  p.y = mod(p.y + 6. + uTime * (0.03 + aRand * 0.05), 12.) - 6.;
+  p.x += sin(uTime * 0.2 + aRand * 40.) * 0.15;
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  gl_PointSize = 22. * uDpr * (0.5 + aRand) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+  vB = (0.1 + aRand * 0.18) * uOn;
+}
+`;
+const dustFrag = /* glsl */`
+uniform vec3 uInk;
+varying float vB;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float r = length(c);
+  if (r > 0.5) discard;
+  gl_FragColor = vec4(uInk * vB * exp(-16. * r * r), 1.);
+}
+`;
+
+// ---------- Scene ----------
+function start({ geometry, glintMin, glintMax }) {
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  const dpr = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setClearColor("#0f110d");
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+  const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+  const ink = hexVec("#c9d4b8");
+
+  const bustU = {
+    uTime: { value: 0 },
+    uAssemble: { value: reduced ? 1 : 0 },
+    uSize: { value: 26 * dpr },
+    uGlint: { value: -9 },
+    uShine: { value: 99 },
+    uHead: { value: new THREE.Vector2() },
+    uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
+    uRingCenter: { value: TARGET.clone() },
+    uRingRadius: { value: 1 },
+    uNeck: { value: NECK_Y },
+    uBottom: { value: FIGURE_BOTTOM },
+    uInk: { value: ink },
+    uBlue: { value: hexVec("#7fa8a3") },
+    uCream: { value: hexVec("#f0e5c8") },
+  };
+  const bust = new THREE.Points(geometry, new THREE.ShaderMaterial({
+    uniforms: bustU, vertexShader: bustVert, fragmentShader: bustFrag, ...additive,
+  }));
+  bust.frustumCulled = false;
+  scene.add(bust);
+
+  const lightU = { uLight: bustU.uLight, uOn: { value: reduced ? 1 : 0 }, uDpr: { value: dpr } };
+  const lightGeo = new THREE.BufferGeometry();
+  lightGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3));
+  const light = new THREE.Points(lightGeo, new THREE.ShaderMaterial({
+    uniforms: lightU, vertexShader: lightVert, fragmentShader: lightFrag, ...additive,
+  }));
+  light.frustumCulled = false;
+
+  const DUST = 900;
+  const dpos = new Float32Array(DUST * 3), drand = new Float32Array(DUST);
+  for (let i = 0; i < DUST; i++) {
+    dpos[i * 3] = -9 + Math.random() * 18;
+    dpos[i * 3 + 1] = -6 + Math.random() * 12;
+    dpos[i * 3 + 2] = -6 + Math.random() * 8;
+    drand[i] = Math.random();
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dpos, 3));
+  dustGeo.setAttribute("aRand", new THREE.BufferAttribute(drand, 1));
+  const dustU = { uTime: bustU.uTime, uOn: { value: reduced ? 1 : 0 }, uDpr: { value: dpr }, uInk: { value: ink } };
+  const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
+    uniforms: dustU, vertexShader: dustVert, fragmentShader: dustFrag, ...additive,
+  }));
+  dust.frustumCulled = false;
+  scene.add(dust);
+  scene.add(light);
+
+  function resize() {
+    const w = page.clientWidth, h = page.clientHeight, aspect = w / h;
+    renderer.setSize(w, h, false);
+    camera.aspect = aspect;
+    // Narrow screens widen the view so the raised elbow and the far shoulder stay in frame
+    const dist = Math.max(2.35 / TAN15, FIGURE_HALF_WIDTH / (TAN15 * aspect));
+    camera.position.set(0, -0.15, dist);
+    camera.lookAt(TARGET);
+    camera.updateProjectionMatrix();
+    bustU.uRingRadius.value = RING_R * (2 * dist * TAN15 / h);
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  // Pointer
+  const ndc = new THREE.Vector2();
+  const ray = new THREE.Raycaster();
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6);
+  const lightTarget = new THREE.Vector3();
+  let pointerActive = false, pointerType = "mouse", lastPointer = 0;
+  const onPointer = (e) => {
+    const r = page.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    pointerActive = true;
+    pointerType = e.pointerType;
+    lastPointer = performance.now();
+  };
+  page.addEventListener("pointermove", onPointer);
+  page.addEventListener("pointerdown", onPointer);
+  page.addEventListener("pointerleave", () => { pointerActive = false; });
+
+  // Skip drawing while the hero is scrolled out of view
+  let heroVisible = true;
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(page);
+
+  const head = new THREE.Vector2();
+  const ease = (dt, rate) => 1 - Math.exp(-dt * rate);
+  const t0 = performance.now();
+  let last = t0;
+  let ready = false;
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const t = (now - t0) / 1000;
+
+    if (!reduced) {
+      bustU.uTime.value = t;
+      bustU.uAssemble.value = Math.min(1, t / 2.6);
+    }
+    const asm = bustU.uAssemble.value;
+    if (!ready && asm > 0.55) { ready = true; page.dataset.phase = "ready"; }
+
+    if (!reduced) {
+      lightU.uOn.value += (Math.min(1, 1.6 * asm) - lightU.uOn.value) * ease(dt, 4);
+      dustU.uOn.value += (1 - dustU.uOn.value) * ease(dt, 0.8);
+
+      const s = (t - 2.34) / 2.2;
+      bustU.uShine.value = s >= 0 && s <= 1 ? 2.8 - (1 - (1 - s) ** 2) * 7.4 : 99;
+
+      bustU.uGlint.value = -9;
+      if (t >= 4.6) {
+        const k = (t - 4.6) % 4.2;
+        if (k < 0.9) bustU.uGlint.value = THREE.MathUtils.lerp(glintMin - 0.15, glintMax + 0.15, k / 0.9);
+      }
+    }
+
+    if (pointerActive && pointerType === "touch" && now - lastPointer > 1500) pointerActive = false;
+
+    let hx, hy, hRate;
+    if (pointerActive) {
+      ray.setFromCamera(ndc, camera);
+      ray.ray.intersectPlane(plane, lightTarget);
+      hx = 0.25 * ndc.x; hy = 0.1 * ndc.y; hRate = 3;
+    } else {
+      lightTarget.set(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
+      hx = 0.18 * Math.sin(0.45 * t); hy = 0.06 * Math.cos(0.33 * t); hRate = 1.5;
+    }
+    if (reduced) {
+      bustU.uLight.value.copy(lightTarget);
+    } else {
+      bustU.uLight.value.lerp(lightTarget, ease(dt, 5));
+      const k = ease(dt, hRate);
+      head.x += (hx - head.x) * k;
+      head.y += (hy - head.y) * k;
+    }
+    bustU.uHead.value.set(head.x, -head.y);
+
+    if (heroVisible) renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---------- Boot ----------
+setProgress(0);
+try {
+  const blob = await downloadImage();
+  const bitmap = await createImageBitmap(blob);
+  const dots = buildDots(bitmap);
+  setProgress(1);
+  if (!reduced) await new Promise((r) => setTimeout(r, 380));
+  start(dots);
+} catch (err) {
+  console.error(err);
+  countEl.textContent = "Could not load";
+  labelEl.textContent = "Refresh to try again";
+}
+</script>
+</body>
+</html>

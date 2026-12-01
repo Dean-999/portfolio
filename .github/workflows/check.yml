@@ -1,0 +1,13 @@
+name: Check links
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every internal link, anchor and image resolves
+        run: python3 scripts/check_links.py
