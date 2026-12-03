@@ -184,7 +184,7 @@ body::after {
 
 /* ---------- Entries (research, projects, leadership...) ---------- */
 .entries { display: grid; gap: 56px; margin: 0; padding: 0; list-style: none; }
-.entry { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.entry { min-width: 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
 .entry-head {
   display: flex;
   justify-content: space-between;
@@ -272,6 +272,105 @@ body::after {
   text-decoration: none;
 }
 .entry-link:hover, .entry-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Photo strips and the full-screen viewer ---------- */
+.gallery {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+  padding-bottom: 6px;
+}
+.shot {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1d17;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+.shot img {
+  display: block;
+  width: auto;
+  height: 160px;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+  opacity: 0.88;
+}
+.shot:hover img, .shot:focus-visible img { transform: scale(1.04); opacity: 1; }
+.shot:focus-visible { outline: 2px solid var(--color-tech); outline-offset: 2px; }
+.shot.is-video { cursor: pointer; }
+.shot.is-video::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-night) 60%, transparent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23f0e5c8'/%3E%3C/svg%3E") center / 24px no-repeat;
+  border: 1px solid var(--color-soft);
+}
+
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--color-night) 94%, transparent);
+  color: var(--color-paper);
+}
+.viewer::backdrop { background: transparent; }
+.viewer[open] { display: grid; grid-template-rows: 1fr auto; }
+.viewer-stage { display: grid; place-items: center; min-height: 0; padding: 56px 64px 0; }
+.viewer-stage img, .viewer-stage video {
+  max-width: 100%;
+  max-height: calc(100dvh - 130px);
+  object-fit: contain;
+  border-radius: 4px;
+}
+.viewer-bar {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px var(--gutter) 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-soft);
+}
+.viewer-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viewer button.viewer-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  color: var(--color-paper);
+  font: 20px/1 var(--font-sans);
+  cursor: pointer;
+}
+.viewer button.viewer-btn:hover, .viewer button.viewer-btn:focus-visible { border-color: var(--color-paper); outline: none; }
+.viewer-close { top: 12px; right: 12px; }
+.viewer-prev, .viewer-next { top: 50%; margin-top: -22px; }
+.viewer-prev { left: 12px; }
+.viewer-next { right: 12px; }
+@media (max-width: 700px) {
+  .shot img { height: 128px; }
+  .viewer-stage { padding: 56px 8px 0; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 10px; margin: 0; }
+}
 
 /* ---------- Compact rows (competitions, honors, timeline, updates) ---------- */
 .rows { margin: 0; padding: 0; list-style: none; }
