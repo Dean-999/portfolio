@@ -214,6 +214,13 @@ body::after {
   line-height: 1.5;
   color: var(--color-dots);
 }
+.entry-desc {
+  margin: 14px 0 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-paper);
+}
 .status {
   display: inline-flex;
   align-items: center;
@@ -262,6 +269,8 @@ body::after {
   border-radius: 999px;
   color: var(--color-dots);
 }
+.entry-history { margin-top: 22px; }
+.entry-history .rows { margin-top: 6px; }
 .entry-link {
   display: inline-block;
   margin-top: 18px;

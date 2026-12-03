@@ -37,10 +37,20 @@
             <span class="entry-when"><span class="entry-date">Sep 1, 2025 – Feb 1, 2026</span><span class="status">Completed</span></span>
           </div>
           <p class="entry-sub">A Dual-Threshold Multi-Sensor System for Robust and Responsible Rock Sampling</p>
+          <p class="entry-desc">A sampling system should know when not to trust its own data. I designed and built IntelliRock, a Raspberry Pi system that cross-checks several sensors and a camera, and accepts a sample only when it passes two checks: the environment's baseline is stable, and the sensors agree with each other. Across 34 trials, 24 passed quality control and 10 were rejected and logged, a 70.6% pass rate. I ran the experiments and wrote the full paper myself, and the project was a Science Finalist at the GENIUS Olympiad 2026.</p>
           <dl class="facts">
-            <div><dt>Role</dt><dd>Independent Researcher</dd></div>
+            <div><dt>Role</dt><dd>Independent Researcher &amp; Sole Author</dd></div>
             <div><dt>Recognition</dt><dd class="is-highlight">GENIUS Olympiad Science Finalist</dd></div>
           </dl>
+          <div class="entry-history">
+            <span class="chips-label">Research, Presentation &amp; Competition History</span>
+            <ul class="rows">
+              <li class="row"><span class="row-date">Sep 2025</span><div><p class="row-title">Project initiation</p><p class="row-detail">Began designing a scientific sampling system around multiple sensors and quality control</p></div><span class="row-aside"></span></li>
+              <li class="row"><span class="row-date">Sep 2025 – Feb 2026</span><div><p class="row-title">Research &amp; development</p><p class="row-detail">Hardware design, software, the dual-threshold mechanism, experiments and the paper</p></div><span class="row-aside"></span></li>
+              <li class="row"><span class="row-date">Feb 3, 2026</span><div><p class="row-title">Northwest Georgia Regional Science &amp; Engineering Fair</p><p class="row-detail">Presented IntelliRock to the judges</p></div><span class="row-aside"></span></li>
+              <li class="row"><span class="row-date">2026</span><div><p class="row-title">GENIUS Olympiad 2026</p><p class="row-detail">Category: Science</p></div><span class="row-aside">Finalist</span></li>
+            </ul>
+          </div>
           <a class="entry-link" href="projects.html#intellirock">The build: hardware and technologies →</a>
         </li>
         <li class="entry" id="pf-eri">
@@ -49,6 +59,7 @@
             <span class="entry-when"><span class="entry-date">Jun 2026 – Present</span><span class="status is-live">Ongoing</span></span>
           </div>
           <p class="entry-sub">Pairwise Evidence Reliability for Individual Wildlife Re-Identification</p>
+          <p class="entry-desc">A re-identification model can score well and still match animals for the wrong reasons. PF-ERI asks when a pair of photos holds enough evidence to say they show the same individual. I first planned to study giant pandas, then moved to Eurasian lynx after talking with Lukáš Picek, because their coat patterns and the CzechLynx dataset of real and synthetic images suit the question better. In the MiewID model, I found signs that it also relies on which side of the body is visible, so I built pair-level experiments, an annotation tool and a human review process to test what it actually learns. When my first method, based on local feature matching, worked on development data but not on outside data, I set it aside and redesigned the experiments. The work is ongoing, and its results have not yet been independently validated.</p>
           <dl class="facts">
             <div><dt>Role</dt><dd>Independent Researcher</dd></div>
           </dl>
@@ -68,6 +79,7 @@
             <h3 class="entry-title">Computational Analysis of Bowhead Whale Vocalizations</h3>
             <span class="entry-when"><span class="entry-date">Oct 2026 – Present</span><span class="status is-live">Ongoing</span></span>
           </div>
+          <p class="entry-desc">With Dr. Irina Tolkova, a Rose Postdoctoral Fellow at the K. Lisa Yang Center for Conservation Bioacoustics, I work remotely on the computational side of a study of bowhead whale calls. The question is whether differences between calls come from the whales themselves or from how they were recorded and processed. Auditing the 994 calls, recorded on 37 dates across 8 channels, I found that many clips may be related rather than independent. Analyzing BirdNET embeddings with PCA and UMAP, I saw that audio padding alone can change which calls look similar. I am now designing controlled comparisons for call length, background noise and recording conditions, and I built tools for listening to clips and checking spectrograms.</p>
           <dl class="facts">
             <div><dt>Institution</dt><dd>Cornell Lab of Ornithology</dd></div>
             <div><dt>Center</dt><dd>K. Lisa Yang Center for Conservation Bioacoustics</dd></div>
@@ -84,6 +96,7 @@
             <h3 class="entry-title">Automated Detection of Bird Feeding Events</h3>
             <span class="entry-when"><span class="entry-date">Nov 2026 – Present</span><span class="status is-live">Ongoing</span></span>
           </div>
+          <p class="entry-desc">With Dr. Benjamin Freeman and Pranav Gokhale, I am working on detecting the moments when an adult bird arrives at its nest carrying food in camera-trap video. I reviewed the videos and records (date, time, temperature) for four nests. Wind, moving plants and other activity can look like a feeding visit, so before training any model I am defining what counts as reliable evidence: positive and negative examples, how to label them, and how to hold out data for a fair test. The project is in progress.</p>
           <dl class="facts">
             <div><dt>Institution</dt><dd>Georgia Institute of Technology</dd></div>
             <div><dt>Lab</dt><dd>Mountain Bird Lab</dd></div>
@@ -106,17 +119,18 @@
             <h3 class="entry-title">Red Panda Individual Identification</h3>
             <span class="entry-when"><span class="entry-date">Jun 7 – Jul 7, 2026</span><span class="status">Completed</span></span>
           </div>
+          <p class="entry-desc">At the Chengdu Research Base of Giant Panda Breeding, I photographed red pandas, organized the images, and talked with keepers to record the visual features that set each animal apart. Working with real animals, whose pose, angle and visible markings keep changing, showed me how hard identification is outside a clean dataset. It led directly to my later re-identification research, PF-ERI.</p>
           <dl class="facts">
             <div><dt>Institution</dt><dd>Chengdu Research Base of Giant Panda Breeding</dd></div>
             <div><dt>Role</dt><dd>Research Intern</dd></div>
           </dl>
           <div class="gallery" role="group" aria-label="Red panda internship photos">
             <button class="shot" type="button" data-full="photos/red-panda/01.jpg"><img src="photos/red-panda/01-t.jpg" alt="Photographing a red panda on a log in its enclosure" width="565" height="320" loading="lazy"></button>
-            <button class="shot" type="button" data-full="photos/red-panda/02.jpg"><img src="photos/red-panda/02-t.jpg" alt="Examining a red panda during a health check" width="240" height="320" loading="lazy"></button>
+            <button class="shot" type="button" data-full="photos/red-panda/02.jpg"><img src="photos/red-panda/02-t.jpg" alt="A red panda during a health check" width="240" height="320" loading="lazy"></button>
             <button class="shot" type="button" data-full="photos/red-panda/03.jpg"><img src="photos/red-panda/03-t.jpg" alt="Photographing red pandas in the enclosure" width="565" height="320" loading="lazy"></button>
-            <button class="shot" type="button" data-full="photos/red-panda/04.jpg"><img src="photos/red-panda/04-t.jpg" alt="Handling an animal during a veterinary procedure" width="240" height="320" loading="lazy"></button>
+            <button class="shot" type="button" data-full="photos/red-panda/04.jpg"><img src="photos/red-panda/04-t.jpg" alt="An animal during a veterinary procedure" width="240" height="320" loading="lazy"></button>
             <button class="shot" type="button" data-full="photos/red-panda/05.jpg"><img src="photos/red-panda/05-t.jpg" alt="Photographing a red panda for identification" width="565" height="320" loading="lazy"></button>
-            <button class="shot" type="button" data-full="photos/red-panda/06.jpg"><img src="photos/red-panda/06-t.jpg" alt="Holding a snake during an animal-care session" width="240" height="320" loading="lazy"></button>
+            <button class="shot" type="button" data-full="photos/red-panda/06.jpg"><img src="photos/red-panda/06-t.jpg" alt="A snake being handled during an animal-care session" width="240" height="320" loading="lazy"></button>
             <button class="shot" type="button" data-full="photos/red-panda/07.jpg"><img src="photos/red-panda/07-t.jpg" alt="Photographing the enclosure from the walkway" width="565" height="320" loading="lazy"></button>
           </div>
         </li>
@@ -131,6 +145,7 @@
             <h3 class="entry-title">Urban Wildlife Information Network (UWIN)</h3>
             <span class="entry-when"><span class="entry-date">May 15 – Sep 10, 2026</span><span class="status">Completed</span></span>
           </div>
+          <p class="entry-desc">UWIN studies how wildlife lives alongside people in cities. For its Atlanta project, run with the University of Georgia, I sorted, identified and labeled camera-trap images. Real field photos, with odd angles, animals half hidden and poor image quality, showed me how different ecological data is from standard computer-vision datasets.</p>
           <dl class="facts">
             <div><dt>Project</dt><dd>Atlanta Wildlife Monitoring</dd></div>
             <div><dt>Affiliation</dt><dd>University of Georgia</dd></div>
@@ -147,6 +162,7 @@
             <h3 class="entry-title">GIS-Based Joro Spider Monitoring</h3>
             <span class="entry-when"><span class="entry-date">2026–2027 Academic Year</span></span>
           </div>
+          <p class="entry-desc">Joro spiders are an invasive species spreading across Georgia. With the Darlington Green Team, I am working on a project that uses GIS to combine spatial data with observations of the spiders.</p>
           <dl class="facts">
             <div><dt>Organization</dt><dd>Darlington Green Team</dd></div>
           </dl>
