@@ -33,6 +33,8 @@ GALLERIES = {
     "swimming": ["Swim10.jpg", "Swim4.jpg", "Swim9.jpg", "Swim2.JPG", "Swim1.jpg",
                  "Swim3.jpg", "Swim11.JPG", "Swim5.png"],
     "tele": ["TELE2.PNG", "TELE1.PNG", "TELE3.JPG"],
+    "repo-curator": ["Repo-Curator1.jpeg", "Repo-Curator5.jpeg", "Repo-Curator3.jpeg",
+                     "Repo-Curator4.jpeg", "Repo-Curator2.jpeg"],
 }
 
 src = Path(sys.argv[1])
